@@ -1,0 +1,17 @@
+12-28 17:35:57.121  1083  1083 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 17:36:45.788  4208  4208 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 17:36:45.796  4208  4208 I AndroidRuntime: Using default boot image
+12-28 17:36:45.796  4208  4208 I AndroidRuntime: Leaving lock profiling enabled
+12-28 17:36:45.947  4208  4208 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 17:36:47.056  4208  4208 D AndroidRuntime: Shutting down VM
+12-28 17:36:48.469  3214  3214 I System.out: Panelark: Updated(version=3)
+12-28 17:37:00.471  4450  4450 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 17:37:00.481  4450  4450 I AndroidRuntime: Using default boot image
+12-28 17:37:00.481  4450  4450 I AndroidRuntime: Leaving lock profiling enabled
+12-28 17:37:00.567  4450  4450 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 17:37:01.678  4450  4450 D AndroidRuntime: Shutting down VM
+12-28 17:37:06.843  4509  4509 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 17:37:06.846  4509  4509 I AndroidRuntime: Using default boot image
+12-28 17:37:06.846  4509  4509 I AndroidRuntime: Leaving lock profiling enabled
+12-28 17:37:06.925  4509  4509 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 17:37:07.982  4509  4509 D AndroidRuntime: Shutting down VM
