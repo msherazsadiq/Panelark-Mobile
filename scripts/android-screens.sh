@@ -2,6 +2,9 @@
 # Opens the example app on the running emulator, taps through it and saves pictures.
 set -x
 mkdir -p screens
+adb shell settings put global hide_error_dialogs 1 # the emulator is slow, and its own warnings cover the app
+adb shell settings put global window_animation_scale 0
+sleep 20
 adb install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
 timeout 60 adb shell am start -W -n com.panelark.demo/.MainActivity
 sleep 12; timeout 30 adb exec-out screencap -p > screens/android-1.png
