@@ -47,13 +47,13 @@ mavenPublishing {
         name = "Panelark for Compose"
         description = "Shows app screens designed in Panelark, with native Compose components on Android and iPhone."
         inceptionYear = "2026"
-        url = "https://github.com/msherazsadiq/Panelark-Mobile"
+        url = "https://github.com/msherazsadiq/Panelark"
         licenses { license { name = "Apache License 2.0"; url = "https://www.apache.org/licenses/LICENSE-2.0.txt"; distribution = "repo" } }
         developers { developer { id = "msherazsadiq"; name = "Muhammad Sheraz Sadiq"; url = "https://github.com/msherazsadiq" } }
         scm {
-            url = "https://github.com/msherazsadiq/Panelark-Mobile"
-            connection = "scm:git:https://github.com/msherazsadiq/Panelark-Mobile.git"
-            developerConnection = "scm:git:ssh://git@github.com/msherazsadiq/Panelark-Mobile.git"
+            url = "https://github.com/msherazsadiq/Panelark"
+            connection = "scm:git:https://github.com/msherazsadiq/Panelark.git"
+            developerConnection = "scm:git:ssh://git@github.com/msherazsadiq/Panelark.git"
         }
     }
 }
