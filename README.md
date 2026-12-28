@@ -6,6 +6,8 @@ Shows app screens that your team designs and publishes with [Panelark](https://g
 
 Screens arrive as signed data and are drawn with native Compose components. No code is downloaded and there is no web view.
 
+![The same screens on Android and iPhone, light and dark](docs/phones.png)
+
 > Version 0.1. The library is new and not on Maven Central yet.
 
 ## Use it
