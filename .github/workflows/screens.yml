@@ -58,3 +58,19 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: iphone-screens, path: screens }
+
+  save:
+    # Keeps the newest pictures in the "screens" branch, where the README can show them.
+    needs: [android, ios]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: pictures, merge-multiple: true }
+      - run: |
+          git config user.name "Muhammad Sheraz Sadiq"
+          git config user.email "148572780+msherazsadiq@users.noreply.github.com"
+          git checkout --orphan screens && git rm -rfq --cached .
+          git add -f pictures && git commit -qm "Update the pictures" && git push -f origin screens
