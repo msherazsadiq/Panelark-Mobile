@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
+      - run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
       - run: python3 scripts/use-samples.py
       - run: ./gradlew :androidApp:assembleDebug
       - run: |
@@ -31,6 +32,8 @@ jobs:
           arch: x86_64
           target: google_apis
           profile: pixel_6
+          disk-size: 4096M
+          emulator-boot-timeout: 400
           script: ./scripts/android-screens.sh
       - uses: actions/upload-artifact@v4
         if: always()
