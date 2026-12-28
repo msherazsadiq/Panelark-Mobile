@@ -18,6 +18,8 @@ internal interface Platform {
     suspend fun load(name: String): String?
     suspend fun save(name: String, text: String)
     fun openUrl(url: String)
+    /** What to do when the phone itself blocks computers on the same network, or null when it does not. */
+    fun localNetworkHelp(): String? = null
 }
 
 internal val json = Json { ignoreUnknownKeys = true; isLenient = false }
@@ -67,7 +69,7 @@ internal class Updates(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            return Fetched.Failed("The Panelark server could not be reached at $serverUrl.")
+            return Fetched.Failed("The Panelark server could not be reached at $serverUrl." + if (isLocal(serverUrl)) platform.localNetworkHelp()?.let { " $it" }.orEmpty() else "")
         }
         if (reply.status == 304) return Fetched.Same
         if (reply.status == 404) return Fetched.Failed(if (previewToken != null) "This preview link is no longer in use. Scan the code again." else "Nothing has been published for the project \"$projectId\" yet.")
@@ -105,6 +107,13 @@ internal class Updates(
         }
         return Fetched.New(release)
     }
+}
+
+/** An address on the same network: a private IPv4 address, localhost or a .local name. */
+internal fun isLocal(url: String): Boolean {
+    val host = url.substringAfter("://").substringBefore('/').substringBefore(':').lowercase()
+    val n = host.split('.').map { it.toIntOrNull() ?: return host == "localhost" || host.endsWith(".local") }
+    return n.size == 4 && (n[0] == 10 || n[0] == 127 || (n[0] == 192 && n[1] == 168) || (n[0] == 172 && n[1] in 16..31) || (n[0] == 169 && n[1] == 254))
 }
 
 internal fun encode(text: String): String = buildString {

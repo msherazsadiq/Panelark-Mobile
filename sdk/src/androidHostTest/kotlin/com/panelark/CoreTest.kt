@@ -9,6 +9,7 @@ import com.panelark.core.Updates
 import com.panelark.core.asText
 import com.panelark.core.checkAddress
 import com.panelark.core.encode
+import com.panelark.core.isLocal
 import com.panelark.core.json
 import com.panelark.core.parseNode
 import com.panelark.core.verifyEcdsa
@@ -229,5 +230,10 @@ class CoreTest {
         assertEquals(true, phone.headers["X-Panelark-Supports"]?.split(",")?.containsAll(listOf("column", "sheet")))
         assertEquals("1.2", phone.headers["X-Panelark-App"])
         assertNull(phone.headers["Authorization"], "the app's own login must never reach Panelark")
+    }
+
+    @Test fun `addresses on the same network are recognized`() {
+        for (u in listOf("http://10.0.2.2:8080", "http://192.168.1.20:8080", "http://172.16.0.4", "http://localhost:8080/x", "http://mac.local:8080")) assertTrue(isLocal(u), u)
+        for (u in listOf("https://panelark.mycompany.com", "https://172.32.0.1", "https://8.8.8.8", "https://10.example.com")) assertFalse(isLocal(u), u)
     }
 }

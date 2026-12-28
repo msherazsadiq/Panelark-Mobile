@@ -3,7 +3,9 @@ package com.panelark
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -41,6 +43,11 @@ private class AndroidPlatform(private val context: Context) : Platform {
     // Written to a second file first, so a phone that turns off half way keeps the old version.
     override suspend fun save(name: String, text: String) = withContext(Dispatchers.IO) {
         try { val next = File(folder, "$name.new"); next.writeText(text); next.renameTo(File(folder, name)); Unit } catch (e: IOException) { }
+    }
+
+    override fun localNetworkHelp(): String? {
+        val allowed = Build.VERSION.SDK_INT < 37 || context.applicationInfo.targetSdkVersion < 37 || context.checkSelfPermission("android.permission.ACCESS_LOCAL_NETWORK") == PackageManager.PERMISSION_GRANTED
+        return if (allowed) null else "Android blocks apps from reaching computers nearby until you allow it. Turn on Nearby devices in this app's permissions."
     }
 
     override fun openUrl(url: String) {
