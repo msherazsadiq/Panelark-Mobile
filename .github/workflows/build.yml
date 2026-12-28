@@ -40,3 +40,10 @@ jobs:
       - run: ./gradlew :panelark-compose:iosSimulatorArm64Test --stacktrace
       - name: Build the iPhone app
         run: xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+      - name: Check what a release would contain
+        run: |
+          ./gradlew :panelark-compose:publishToMavenLocal --no-configuration-cache
+          cd ~/.m2/repository/com/panelark && find . -type f | sort
+          for m in panelark-compose panelark-compose-android panelark-compose-iosarm64 panelark-compose-iossimulatorarm64; do
+            for f in .pom -sources.jar -javadoc.jar; do ls $m/*/$m-*$f; done
+          done

@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    `maven-publish`
+    alias(libs.plugins.mavenPublish)
 }
 
 group = "com.panelark"
@@ -38,15 +38,22 @@ kotlin {
     }
 }
 
-publishing {
-    publications.withType<MavenPublication> {
-        pom {
-            name = "Panelark for Compose"
-            description = "Shows app screens designed in Panelark."
+mavenPublishing {
+    publishToMavenCentral()
+    // Only a release is signed. Anyone can still run publishToMavenLocal without a key.
+    if (providers.gradleProperty("signingInMemoryKey").isPresent) signAllPublications()
+    coordinates("com.panelark", "panelark-compose", version.toString())
+    pom {
+        name = "Panelark for Compose"
+        description = "Shows app screens designed in Panelark, with native Compose components on Android and iPhone."
+        inceptionYear = "2026"
+        url = "https://github.com/msherazsadiq/Panelark-Mobile"
+        licenses { license { name = "Apache License 2.0"; url = "https://www.apache.org/licenses/LICENSE-2.0.txt"; distribution = "repo" } }
+        developers { developer { id = "msherazsadiq"; name = "Muhammad Sheraz Sadiq"; url = "https://github.com/msherazsadiq" } }
+        scm {
             url = "https://github.com/msherazsadiq/Panelark-Mobile"
-            licenses { license { name = "Apache License 2.0"; url = "https://www.apache.org/licenses/LICENSE-2.0" } }
-            developers { developer { id = "msherazsadiq"; name = "Muhammad Sheraz Sadiq" } }
-            scm { url = "https://github.com/msherazsadiq/Panelark-Mobile" }
+            connection = "scm:git:https://github.com/msherazsadiq/Panelark-Mobile.git"
+            developerConnection = "scm:git:ssh://git@github.com/msherazsadiq/Panelark-Mobile.git"
         }
     }
 }

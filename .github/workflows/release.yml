@@ -1,0 +1,29 @@
+name: Release
+
+# Sends the library to Maven Central when a tag such as v0.1.0 is pushed. RELEASING.md has the steps.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    # iPhone parts are built on a Mac.
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Check that the tag and the version are the same
+        run: grep -q "^version = \"${GITHUB_REF_NAME#v}\"" sdk/build.gradle.kts
+      - run: ./gradlew :panelark-compose:testAndroidHostTest :panelark-compose:iosSimulatorArm64Test
+      - run: ./gradlew :panelark-compose:publishToMavenCentral --no-configuration-cache
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}

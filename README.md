@@ -48,6 +48,8 @@ implementation("com.panelark:panelark-compose:0.1.0")
 
 It needs Android 7 (API 24) or newer, compileSdk 37 and Kotlin 2.4. On iPhone it works through Compose Multiplatform.
 
+> Making screens needs only [Panelark](https://github.com/msherazsadiq/Panelark). Its demo app already contains this library. Use this repository to read or change the library.
+
 ## Run the example app
 
 1. Open this folder in Android Studio 2025.3 or newer and wait for the sync.
@@ -73,6 +75,8 @@ For iPhone, open `iosApp/iosApp.xcodeproj` in Xcode and press **Run**.
 ./gradlew :androidApp:assembleDebug               # example app
 ./gradlew :panelark-compose:iosSimulatorArm64Test # iPhone tests, on a Mac
 ```
+
+To make a release, read [RELEASING](RELEASING.md).
 
 ## License
 
