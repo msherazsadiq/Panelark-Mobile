@@ -1,0 +1,17 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+*.jks
+*.keystore
+xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+.claude/settings.local.json
+.sync/
+CLAUDE.md
+.claude/
