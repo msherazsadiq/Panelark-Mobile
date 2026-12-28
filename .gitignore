@@ -15,3 +15,5 @@ DerivedData/
 .sync/
 CLAUDE.md
 .claude/
+screens/
+ui.xml
