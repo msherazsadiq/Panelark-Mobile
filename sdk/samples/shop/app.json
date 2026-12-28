@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "plant-shop",
+  "name": "Plant shop",
+  "start": "welcome",
+  "screens": [
+    "welcome",
+    "products",
+    "product_details"
+  ],
+  "theme": {
+    "colors": {
+      "primary": "#18181B",
+      "onPrimary": "#FFFFFF",
+      "background": "#FFFFFF",
+      "surface": "#F4F4F6",
+      "text": "#18181B",
+      "quiet": "#62626B",
+      "line": "#E2E2E6",
+      "danger": "#C2293F",
+      "success": "#1E6446"
+    },
+    "dark": {
+      "primary": "#FFFFFF",
+      "onPrimary": "#18181B",
+      "background": "#121214",
+      "surface": "#1F1F23",
+      "text": "#F4F4F6",
+      "quiet": "#A9A9B2",
+      "line": "#35353B",
+      "danger": "#FF8A9A",
+      "success": "#6CC497"
+    },
+    "radius": 14
+  },
+  "sources": [
+    "products.list",
+    "products.get"
+  ],
+  "endpoints": [
+    "order.create"
+  ]
+}

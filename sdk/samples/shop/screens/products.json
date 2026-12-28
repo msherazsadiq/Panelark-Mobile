@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "id": "products",
+  "title": "Products",
+  "data": {
+    "products": {
+      "source": "products.list",
+      "empty": "No plants today. Come back tomorrow."
+    }
+  },
+  "layout": {
+    "id": "root",
+    "type": "column",
+    "children": [
+      {
+        "id": "bar",
+        "type": "topBar",
+        "props": {
+          "title": "Plants",
+          "showBack": true
+        }
+      },
+      {
+        "id": "list",
+        "type": "list",
+        "repeat": {
+          "items": "data.products",
+          "as": "item",
+          "key": "id"
+        },
+        "props": {
+          "columns": 2
+        },
+        "style": {
+          "padding": 16,
+          "gap": 14
+        },
+        "children": [
+          {
+            "id": "tile",
+            "type": "card",
+            "style": {
+              "background": "$background",
+              "gap": 4
+            },
+            "on": {
+              "tap": [
+                {
+                  "do": "navigate",
+                  "to": "product_details",
+                  "params": {
+                    "productId": "{{ item.id }}"
+                  }
+                }
+              ]
+            },
+            "children": [
+              {
+                "id": "photo",
+                "type": "image",
+                "props": {
+                  "src": "{{ item.photo }}",
+                  "alt": "{{ item.name }}",
+                  "fit": "contain"
+                },
+                "style": {
+                  "height": 130,
+                  "background": "$surface",
+                  "radius": 14
+                }
+              },
+              {
+                "id": "name",
+                "type": "text",
+                "props": {
+                  "text": "{{ item.name }}",
+                  "variant": "title"
+                }
+              },
+              {
+                "id": "price",
+                "type": "text",
+                "props": {
+                  "text": "${{ item.price }}",
+                  "variant": "caption"
+                },
+                "style": {
+                  "color": "$quiet"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

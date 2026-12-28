@@ -1,0 +1,35 @@
+{
+  "products.list": [
+    {
+      "id": "monstera",
+      "name": "Monstera",
+      "price": 35,
+      "photo": "asset:monstera"
+    },
+    {
+      "id": "cactus",
+      "name": "Desert cactus",
+      "price": 14,
+      "photo": "asset:cactus"
+    },
+    {
+      "id": "snake",
+      "name": "Snake plant",
+      "price": 22,
+      "photo": "asset:snake"
+    },
+    {
+      "id": "coin",
+      "name": "Coin plant",
+      "price": 18,
+      "photo": "asset:coin"
+    }
+  ],
+  "products.get": {
+    "id": "monstera",
+    "name": "Monstera",
+    "price": 35,
+    "photo": "asset:monstera",
+    "about": "Loves bright rooms. Water once a week."
+  }
+}

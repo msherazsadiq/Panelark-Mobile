@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "id": "product_details",
+  "title": "Product",
+  "params": [
+    "productId"
+  ],
+  "data": {
+    "product": {
+      "source": "products.get",
+      "params": {
+        "id": "{{ params.productId }}"
+      }
+    }
+  },
+  "state": {
+    "gift": false,
+    "note": ""
+  },
+  "layout": {
+    "id": "root",
+    "type": "column",
+    "children": [
+      {
+        "id": "bar",
+        "type": "topBar",
+        "props": {
+          "title": "{{ data.product.name }}",
+          "showBack": true
+        }
+      },
+      {
+        "id": "photo",
+        "type": "image",
+        "props": {
+          "src": "{{ data.product.photo }}",
+          "alt": "{{ data.product.name }}",
+          "fit": "contain"
+        },
+        "style": {
+          "height": 280,
+          "background": "$surface"
+        }
+      },
+      {
+        "id": "info",
+        "type": "column",
+        "style": {
+          "padding": 20,
+          "gap": 14
+        },
+        "children": [
+          {
+            "id": "line",
+            "type": "row",
+            "style": {
+              "justify": "between",
+              "align": "center"
+            },
+            "children": [
+              {
+                "id": "name",
+                "type": "text",
+                "props": {
+                  "text": "{{ data.product.name }}",
+                  "variant": "heading"
+                }
+              },
+              {
+                "id": "price",
+                "type": "text",
+                "props": {
+                  "text": "${{ data.product.price }}",
+                  "variant": "title"
+                }
+              }
+            ]
+          },
+          {
+            "id": "about",
+            "type": "text",
+            "props": {
+              "text": "{{ data.product.about }}",
+              "variant": "body"
+            },
+            "style": {
+              "color": "$quiet"
+            }
+          },
+          {
+            "id": "gift",
+            "type": "switch",
+            "props": {
+              "label": "This is a gift"
+            },
+            "bind": "gift"
+          },
+          {
+            "id": "note",
+            "type": "textField",
+            "props": {
+              "label": "Gift note",
+              "placeholder": "Happy birthday!",
+              "kind": "multiline"
+            },
+            "bind": "note",
+            "showIf": {
+              "value": "state.gift",
+              "equals": true
+            }
+          },
+          {
+            "id": "order",
+            "type": "button",
+            "props": {
+              "text": "Order now",
+              "variant": "filled"
+            },
+            "style": {
+              "width": "fill"
+            },
+            "on": {
+              "tap": [
+                {
+                  "do": "submit",
+                  "endpoint": "order.create",
+                  "values": {
+                    "productId": "{{ params.productId }}",
+                    "gift": "{{ state.gift }}",
+                    "note": "{{ state.note }}"
+                  },
+                  "onSuccess": [
+                    {
+                      "do": "toast",
+                      "text": "Thank you! Your plant is on its way."
+                    },
+                    {
+                      "do": "back"
+                    }
+                  ],
+                  "onError": [
+                    {
+                      "do": "toast",
+                      "text": "That did not work. Please try again."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

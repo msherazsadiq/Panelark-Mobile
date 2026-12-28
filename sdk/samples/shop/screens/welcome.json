@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "welcome",
+  "title": "Welcome",
+  "layout": {
+    "id": "root",
+    "type": "column",
+    "children": [
+      {
+        "id": "hero",
+        "type": "image",
+        "props": {
+          "src": "asset:monstera",
+          "alt": "A large green monstera in a pink pot",
+          "fit": "contain"
+        },
+        "style": {
+          "height": 320,
+          "background": "$surface"
+        }
+      },
+      {
+        "id": "intro",
+        "type": "column",
+        "style": {
+          "padding": 20,
+          "gap": 10
+        },
+        "children": [
+          {
+            "id": "title",
+            "type": "text",
+            "props": {
+              "text": "Bring the outside in",
+              "variant": "display"
+            }
+          },
+          {
+            "id": "subtitle",
+            "type": "text",
+            "props": {
+              "text": "Easy plants for busy people",
+              "variant": "body"
+            },
+            "style": {
+              "color": "$quiet"
+            }
+          },
+          {
+            "id": "space",
+            "type": "spacer",
+            "props": {
+              "size": 12
+            }
+          },
+          {
+            "id": "shop",
+            "type": "button",
+            "props": {
+              "text": "Shop plants",
+              "variant": "filled"
+            },
+            "style": {
+              "width": "fill"
+            },
+            "on": {
+              "tap": [
+                {
+                  "do": "navigate",
+                  "to": "products"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
